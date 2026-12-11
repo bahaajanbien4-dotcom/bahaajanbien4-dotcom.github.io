@@ -1,0 +1,337 @@
+/* =========================================================
+   Bahaa Janbien – Portfolio
+   Pure CSS, no frameworks. Mobile-first and responsive.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (change colours here) ---------- */
+:root {
+  --navy: #0b3c5d;
+  --blue: #1d6fa5;
+  --blue-light: #e8f1f8;
+  --text: #1f2933;
+  --muted: #52606d;
+  --bg: #ffffff;
+  --bg-alt: #f5f7fa;
+  --border: #e4e7eb;
+  --radius: 10px;
+  --max: 1080px;
+  --shadow: 0 4px 18px rgba(11, 60, 93, 0.08);
+}
+
+/* ---------- 2. Reset & base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+}
+
+img { max-width: 100%; }
+
+a { color: var(--blue); }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; color: var(--navy); }
+
+p { margin: 0 0 1rem; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- 3. Navigation (sticky) ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+}
+.logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .95rem;
+}
+.nav-links a:hover { color: var(--blue); }
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  padding: 5rem 0 4.5rem;
+  background: linear-gradient(135deg, var(--blue-light) 0%, #ffffff 70%);
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+
+.hero-role {
+  line-height: 1.4;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero-text {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- 5. Buttons & links ---------- */
+.btn {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--blue);
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible,
+.nav-links a:focus-visible,
+.link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+
+.btn-outline { background: transparent; color: var(--blue); }
+.btn-outline:hover { background: var(--blue); color: #fff; }
+
+.link {
+  font-weight: 700;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+/* ---------- 6. Sections ---------- */
+.section {
+  padding: 4.5rem 0;
+  scroll-margin-top: 70px; /* keeps titles visible under the sticky nav */
+}
+.section-alt { background: var(--bg-alt); }
+
+.section-title {
+  font-size: 1.9rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  padding-bottom: .5rem;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--blue);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 700px;
+}
+
+/* ---------- 7. About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.facts li {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.facts li:last-child { border-bottom: none; }
+.facts span {
+  display: block;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+/* ---------- 8. Cards (skills & projects) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(11, 60, 93, 0.12);
+}
+
+.card h3 { font-size: 1.2rem; }
+
+.project { display: flex; flex-direction: column; }
+.project .link { margin-top: auto; }
+
+.project-type {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--blue);
+  margin-bottom: .35rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.tags li {
+  background: var(--blue-light);
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 600;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+}
+
+/* ---------- 9. Timeline (cloud journey) ---------- */
+.timeline {
+  list-style: none;
+  margin: 1.5rem 0 1.75rem;
+  padding: 0 0 0 1.75rem;
+  border-left: 3px solid var(--border);
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 1.5rem;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 9px);
+  top: .3rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--border);
+}
+.timeline li.done::before { background: var(--blue); border-color: var(--blue); }
+.timeline li.current::before { border-color: var(--blue); }
+.timeline h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+.timeline p { color: var(--muted); margin: 0; }
+
+.status {
+  display: inline-block;
+  margin-left: .4rem;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* ---------- 10. Footer ---------- */
+.footer {
+  background: var(--navy);
+  color: #cbd2d9;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: .9rem;
+}
+.footer p { margin: 0; }
+
+/* ---------- 11. Responsive breakpoints ---------- */
+/* On phones the menu wraps to two lines, so a sticky bar would cover
+   too much of the screen: let it scroll away with the page instead. */
+@media (max-width: 699px) {
+  .nav { position: static; }
+}
+
+@media (min-width: 700px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1.6fr 1fr; }
+}
+
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(4, 1fr); }
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
